@@ -1,0 +1,16 @@
+-- The custom_access_token_hook function itself is created in 0022_functions.sql
+-- (it must exist before RLS policies in 0021_rls.sql can rely on its output,
+-- and before this registration step runs).
+--
+-- Local development: registration is automatic via supabase/config.toml
+-- ([auth.hook.custom_access_token] section) — no manual step needed when
+-- running `supabase start`.
+--
+-- MANUAL STEP REQUIRED FOR PRODUCTION (hosted Supabase project, Phase 12):
+-- config.toml only applies to the local CLI stack. On the hosted project,
+-- go to Supabase Dashboard -> Authentication -> Hooks -> Customize Access
+-- Token (JWT) Claims hook, and select the `custom_access_token_hook`
+-- function from the public schema. Without this step in production, JWTs
+-- will not carry app_metadata.org_id / role / user_type and every RLS
+-- policy in this schema will deny access.
+select 1; -- no-op: this migration is documentation only, see notes above

@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /MediaBox [0 0 612 792] /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 632 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+(MANAGED IT SUPPORT AGREEMENT) Tj
+0 -14 Td (Vendor: Apex Managed Services Inc.) Tj
+0 -14 Td (Pricing: $6,200 per month flat rate for 24/7 support.) Tj
+0 -14 Td (Payment Terms: Net 30 days from invoice date.) Tj
+0 -14 Td (Delivery Timeline: Onboarding completed within 14 business days.) Tj
+0 -14 Td (Service Level Agreement: 99.9% uptime guarantee with credits.) Tj
+0 -14 Td (Warranty: 12-month warranty on all replaced hardware.) Tj
+0 -14 Td (Termination: Either party may terminate with 30 days written notice.) Tj
+0 -14 Td (Data Privacy: SOC 2 Type II certified, breach notification within 48 hours.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000924 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+994
+%%EOF
