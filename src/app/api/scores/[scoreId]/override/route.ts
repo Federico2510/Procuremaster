@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { decodeAppMetadata } from '@/lib/supabase/jwt'
 import { logActivity } from '@/lib/activity'
 import { z } from 'zod'
 
@@ -16,6 +17,15 @@ export async function PATCH(request: Request, { params }: { params: { scoreId: s
 
   if (!user) {
     return NextResponse.json({ error: 'Not authenticated', code: 'unauthenticated' }, { status: 401 })
+  }
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession()
+  const appMetadata = session ? decodeAppMetadata(session.access_token) : {}
+
+  if (appMetadata.role !== 'procurement_manager') {
+    return NextResponse.json({ error: 'Forbidden', code: 'forbidden' }, { status: 403 })
   }
 
   const body = await request.json()
