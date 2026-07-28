@@ -16,10 +16,12 @@ function RootNavigation() {
     const inAuthGroup = segments[0] === '(auth)'
     const inAppGroup = segments[0] === '(app)'
     const onVendorScreen = segments[0] === 'vendor-unavailable'
+    const segmentsArray = Array.from(segments)
+    const onOnboardingScreen = inAuthGroup && segmentsArray[1] === 'onboarding'
 
     if (target === '/login' && !inAuthGroup) {
       router.replace('/login')
-    } else if (target === '/(app)' && !inAppGroup) {
+    } else if (target === '/(app)' && !inAppGroup && !onOnboardingScreen) {
       router.replace('/')
     } else if (target === '/vendor-unavailable' && !onVendorScreen) {
       router.replace('/vendor-unavailable')
