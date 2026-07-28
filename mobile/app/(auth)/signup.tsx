@@ -21,19 +21,23 @@ export default function SignupScreen() {
   async function onSubmit(values: SignupFormValues) {
     setServerError(null)
 
-    const res = await fetch(`${API_URL}/api/auth/signup`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    })
+    try {
+      const res = await fetch(`${API_URL}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      })
 
-    if (!res.ok) {
-      const body = await res.json()
-      setServerError(body.error ?? 'Something went wrong. Please try again.')
-      return
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}))
+        setServerError(body.error ?? 'Something went wrong. Please try again.')
+        return
+      }
+
+      router.replace('/onboarding')
+    } catch {
+      setServerError('Network error. Please try again.')
     }
-
-    router.replace('/onboarding')
   }
 
   return (
