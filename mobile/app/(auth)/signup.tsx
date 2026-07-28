@@ -8,6 +8,7 @@ import { signupSchema, type SignupFormValues } from '../../src/lib/schemas/auth'
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { supabase } from '../../src/lib/supabase/client'
 
 export default function SignupScreen() {
   const router = useRouter()
@@ -31,6 +32,16 @@ export default function SignupScreen() {
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         setServerError(body.error ?? 'Something went wrong. Please try again.')
+        return
+      }
+
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: values.email,
+        password: values.password,
+      })
+
+      if (signInError) {
+        setServerError('Account created, but sign-in failed. Please try logging in.')
         return
       }
 
