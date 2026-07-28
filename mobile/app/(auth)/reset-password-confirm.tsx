@@ -19,24 +19,33 @@ export default function ResetPasswordConfirmScreen() {
   const url = Linking.useURL()
 
   const createSessionFromUrl = useCallback(async (incomingUrl: string) => {
-    const { params, errorCode } = QueryParams.getQueryParams(incomingUrl)
-    if (errorCode || !params.access_token || !params.refresh_token) {
+    try {
+      const { params, errorCode } = QueryParams.getQueryParams(incomingUrl)
+      if (errorCode || !params.access_token || !params.refresh_token) {
+        setLinkError(true)
+        return
+      }
+      const { error } = await supabase.auth.setSession({
+        access_token: params.access_token,
+        refresh_token: params.refresh_token,
+      })
+      if (error) {
+        setLinkError(true)
+        return
+      }
+      setSessionReady(true)
+    } catch {
       setLinkError(true)
-      return
     }
-    const { error } = await supabase.auth.setSession({
-      access_token: params.access_token,
-      refresh_token: params.refresh_token,
-    })
-    if (error) {
-      setLinkError(true)
-      return
-    }
-    setSessionReady(true)
   }, [])
 
   useEffect(() => {
-    if (url) createSessionFromUrl(url)
+    if (url) {
+      createSessionFromUrl(url)
+      return
+    }
+    const timeout = setTimeout(() => setLinkError(true), 5000)
+    return () => clearTimeout(timeout)
   }, [url, createSessionFromUrl])
 
   const {
