@@ -18,8 +18,12 @@ export default function OnboardingScreen() {
       .from('organisations')
       .select('name')
       .single()
-      .then(({ data }) => {
-        if (data) setOrgName(data.name)
+      .then(({ data, error }) => {
+        if (error) {
+          setError('Could not load organisation')
+        } else if (data) {
+          setOrgName(data.name)
+        }
         setLoading(false)
       })
   }, [])
@@ -35,14 +39,27 @@ export default function OnboardingScreen() {
     // No .eq() filter needed — the org_update RLS policy already scopes this
     // to the caller's own org (id = get_org_id()). Same pattern as web's
     // onboarding Step 1 (src/app/(auth)/onboarding/page.tsx).
-    await supabase.from('organisations').update({ name: orgName })
+    const { error: orgError } = await supabase.from('organisations').update({ name: orgName })
+    if (orgError) {
+      setError('Could not save organisation. Please try again.')
+      setSaving(false)
+      return
+    }
 
     const {
       data: { user },
     } = await supabase.auth.getUser()
 
     if (user) {
-      await supabase.from('profiles').update({ onboarding_complete: true }).eq('id', user.id)
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .update({ onboarding_complete: true })
+        .eq('id', user.id)
+      if (profileError) {
+        setError('Could not complete setup. Please try again.')
+        setSaving(false)
+        return
+      }
     }
 
     setSaving(false)
