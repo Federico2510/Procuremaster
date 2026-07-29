@@ -9,6 +9,8 @@ import { loginSchema, type LoginFormValues } from '../../src/lib/schemas/auth'
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { AuthScreen } from '../../src/components/ui/auth-screen'
+import { Card } from '../../src/components/ui/card'
 
 export default function LoginScreen() {
   const router = useRouter()
@@ -42,10 +44,10 @@ export default function LoginScreen() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-4">
+    <AuthScreen>
       <Text className="mb-8 text-center text-4xl font-bold text-foreground">ProcureMaster</Text>
 
-      <View className="w-full max-w-sm gap-5 rounded border border-border bg-card p-6">
+      <Card className="w-full max-w-sm gap-5">
         <View className="gap-1.5">
           <Text className="text-sm text-card-foreground">Email</Text>
           <Controller
@@ -100,7 +102,7 @@ export default function LoginScreen() {
             Need an account? <Text className="text-primary">Create one</Text>
           </Text>
         </TouchableOpacity>
-      </View>
-    </View>
+      </Card>
+    </AuthScreen>
   )
 }

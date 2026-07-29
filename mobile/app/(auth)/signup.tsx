@@ -8,6 +8,8 @@ import { signupSchema, type SignupFormValues } from '../../src/lib/schemas/auth'
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { AuthScreen } from '../../src/components/ui/auth-screen'
+import { Card } from '../../src/components/ui/card'
 import { supabase } from '../../src/lib/supabase/client'
 
 export default function SignupScreen() {
@@ -52,10 +54,10 @@ export default function SignupScreen() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-4">
+    <AuthScreen>
       <Text className="mb-8 text-center text-4xl font-bold text-foreground">ProcureMaster</Text>
 
-      <View className="w-full max-w-sm gap-5 rounded border border-border bg-card p-6">
+      <Card className="w-full max-w-sm gap-5">
         <Text className="text-2xl font-bold text-card-foreground">Create your organisation</Text>
         <Text className="text-sm text-muted-foreground">
           Set up your ProcureMaster workspace as the first Procurement Manager.
@@ -129,7 +131,7 @@ export default function SignupScreen() {
         <Button onPress={handleSubmit(onSubmit)} loading={isSubmitting}>
           Create Workspace
         </Button>
-      </View>
-    </View>
+      </Card>
+    </AuthScreen>
   )
 }

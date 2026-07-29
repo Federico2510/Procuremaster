@@ -10,6 +10,8 @@ import { setPasswordSchema, type SetPasswordFormValues } from '../../src/lib/sch
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { AuthScreen } from '../../src/components/ui/auth-screen'
+import { Card } from '../../src/components/ui/card'
 
 export default function ResetPasswordConfirmScreen() {
   const router = useRouter()
@@ -85,8 +87,8 @@ export default function ResetPasswordConfirmScreen() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-4">
-      <View className="w-full max-w-sm gap-5 rounded border border-border bg-card p-6">
+    <AuthScreen>
+      <Card className="w-full max-w-sm gap-5">
         <Text className="text-2xl font-bold text-card-foreground">Set a new password</Text>
 
         <View className="gap-1.5">
@@ -132,7 +134,7 @@ export default function ResetPasswordConfirmScreen() {
         <Button onPress={handleSubmit(onSubmit)} loading={isSubmitting}>
           Set Password
         </Button>
-      </View>
-    </View>
+      </Card>
+    </AuthScreen>
   )
 }

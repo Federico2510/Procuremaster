@@ -9,10 +9,13 @@ import { requestResetSchema, type RequestResetFormValues } from '../../src/lib/s
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { AuthScreen } from '../../src/components/ui/auth-screen'
+import { Card } from '../../src/components/ui/card'
 
 export default function ResetPasswordRequestScreen() {
   const router = useRouter()
   const [sent, setSent] = useState(false)
+  const [serverError, setServerError] = useState<string | null>(null)
   const {
     control,
     handleSubmit,
@@ -20,31 +23,44 @@ export default function ResetPasswordRequestScreen() {
   } = useForm<RequestResetFormValues>({ resolver: zodResolver(requestResetSchema) })
 
   async function onSubmit(values: RequestResetFormValues) {
-    await supabase.auth.resetPasswordForEmail(values.email, {
+    setServerError(null)
+    const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
       redirectTo: Linking.createURL('reset-password-confirm'),
     })
-    // Always show success regardless of whether the email exists (security) —
-    // same behavior as web's request-reset page.
+
+    // Supabase's resetPasswordForEmail is designed to never error just because
+    // the email doesn't exist — that case still resolves successfully so we
+    // can't leak whether an account is registered. Any error that does come
+    // back (network failure, rate limiting, etc.) is therefore a genuine
+    // transport/server problem and is safe to surface without weakening that
+    // guarantee.
+    if (error) {
+      setServerError(error.message)
+      return
+    }
+
     setSent(true)
   }
 
   if (sent) {
     return (
-      <View className="flex-1 items-center justify-center gap-4 bg-background px-4">
-        <Text className="text-center text-2xl font-bold text-foreground">Check your email</Text>
-        <Text className="text-center text-muted-foreground">
-          If that email exists, a reset link has been sent.
-        </Text>
-        <Button onPress={() => router.replace('/login')} className="max-w-xs">
-          Back to Login
-        </Button>
-      </View>
+      <AuthScreen>
+        <View className="gap-4">
+          <Text className="text-center text-2xl font-bold text-foreground">Check your email</Text>
+          <Text className="text-center text-muted-foreground">
+            If that email exists, a reset link has been sent.
+          </Text>
+          <Button onPress={() => router.replace('/login')} className="max-w-xs">
+            Back to Login
+          </Button>
+        </View>
+      </AuthScreen>
     )
   }
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-4">
-      <View className="w-full max-w-sm gap-5 rounded border border-border bg-card p-6">
+    <AuthScreen>
+      <Card className="w-full max-w-sm gap-5">
         <Text className="text-2xl font-bold text-card-foreground">Reset your password</Text>
         <Text className="text-sm text-muted-foreground">
           Enter your email address and we&apos;ll send you a link to reset your password.
@@ -68,10 +84,12 @@ export default function ResetPasswordRequestScreen() {
           {errors.email && <ErrorText>{errors.email.message ?? 'Invalid email'}</ErrorText>}
         </View>
 
+        {serverError && <ErrorText>{serverError}</ErrorText>}
+
         <Button onPress={handleSubmit(onSubmit)} loading={isSubmitting}>
           Send Reset Link
         </Button>
-      </View>
-    </View>
+      </Card>
+    </AuthScreen>
   )
 }

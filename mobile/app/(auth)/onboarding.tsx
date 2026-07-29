@@ -5,6 +5,8 @@ import { supabase } from '../../src/lib/supabase/client'
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
+import { AuthScreen } from '../../src/components/ui/auth-screen'
+import { Card } from '../../src/components/ui/card'
 
 export default function OnboardingScreen() {
   const router = useRouter()
@@ -75,8 +77,8 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-4">
-      <View className="w-full max-w-sm gap-5 rounded border border-border bg-card p-6">
+    <AuthScreen>
+      <Card className="w-full max-w-sm gap-5">
         <Text className="text-2xl font-bold text-card-foreground">Your workspace</Text>
         <Text className="text-sm text-muted-foreground">
           Confirm your organisation name to finish setting up ProcureMaster. You can invite team
@@ -92,7 +94,7 @@ export default function OnboardingScreen() {
         <Button onPress={onComplete} loading={saving}>
           Go to Dashboard
         </Button>
-      </View>
-    </View>
+      </Card>
+    </AuthScreen>
   )
 }
