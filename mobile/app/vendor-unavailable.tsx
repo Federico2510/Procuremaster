@@ -7,7 +7,11 @@ export default function VendorUnavailableScreen() {
   const router = useRouter()
 
   async function onSignOut() {
-    await supabase.auth.signOut()
+    try {
+      await supabase.auth.signOut()
+    } catch {
+      // best-effort — still navigate to login even if sign-out itself failed
+    }
     router.replace('/login')
   }
 
