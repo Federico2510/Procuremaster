@@ -16,7 +16,8 @@ async function fetchRecentRfps(limit: number): Promise<RfpListItem[]> {
 
   return (data ?? []).map((rfp) => ({
     ...rfp,
-    vendor_count: (rfp as { rfp_vendor_entries?: Array<{ count: number }> }).rfp_vendor_entries?.[0]?.count ?? 0,
+    vendor_count: rfp.rfp_vendor_entries?.[0]?.count ?? 0,
+    rfp_vendor_entries: undefined,
   }))
 }
 
