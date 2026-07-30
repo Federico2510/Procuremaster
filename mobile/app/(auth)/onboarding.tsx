@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { View, Text } from 'react-native'
 import { useRouter } from 'expo-router'
 import { supabase } from '../../src/lib/supabase/client'
+import { useAuth } from '../../src/lib/auth/auth-provider'
 import { Button } from '../../src/components/ui/button'
 import { TextInput } from '../../src/components/ui/text-input'
 import { ErrorText } from '../../src/components/ui/error-text'
@@ -10,6 +11,7 @@ import { Card } from '../../src/components/ui/card'
 
 export default function OnboardingScreen() {
   const router = useRouter()
+  const { appMetadata } = useAuth()
   const [orgName, setOrgName] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -38,10 +40,23 @@ export default function OnboardingScreen() {
     }
     setSaving(true)
 
-    // No .eq() filter needed — the org_update RLS policy already scopes this
-    // to the caller's own org (id = get_org_id()). Same pattern as web's
-    // onboarding Step 1 (src/app/(auth)/onboarding/page.tsx).
-    const { error: orgError } = await supabase.from('organisations').update({ name: orgName })
+    // An explicit .eq() filter is required here even though the org_update RLS
+    // policy already scopes rows to the caller's own org (id = get_org_id()):
+    // PostgREST independently refuses any UPDATE/DELETE with no filter in the
+    // query string ("UPDATE requires a WHERE clause", Postgres error 21000),
+    // regardless of what RLS would narrow it to. Confirmed on-device — every
+    // save silently failed with this exact error until this filter was added.
+    // (The web app's onboarding Step 1 has the identical unfiltered pattern and
+    // is very likely affected too — out of scope to fix here, flagged separately.)
+    if (!appMetadata.org_id) {
+      setError('Could not determine your organisation. Please try logging in again.')
+      setSaving(false)
+      return
+    }
+    const { error: orgError } = await supabase
+      .from('organisations')
+      .update({ name: orgName })
+      .eq('id', appMetadata.org_id)
     if (orgError) {
       setError('Could not save organisation. Please try again.')
       setSaving(false)
