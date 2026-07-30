@@ -11,13 +11,28 @@ import { Card } from '../../src/components/ui/card'
 
 export default function OnboardingScreen() {
   const router = useRouter()
-  const { appMetadata } = useAuth()
+  const { session, appMetadata } = useAuth()
   const [orgName, setOrgName] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    // signup.tsx navigates here before its own signInWithPassword() resolves
+    // (deliberately, to avoid a routing-guard eviction race — see signup.tsx),
+    // so this screen can mount before AuthProvider's session is ready. Fetching
+    // immediately would hit RLS unauthenticated and permanently fail ("Could not
+    // load organisation") with no retry. Wait for a session instead; if one
+    // never arrives (signInWithPassword failed), fall back to an error after a
+    // few seconds rather than showing "Loading…" forever.
+    if (!session) {
+      const timeout = setTimeout(() => {
+        setError('Could not sign you in. Please try logging in.')
+        setLoading(false)
+      }, 5000)
+      return () => clearTimeout(timeout)
+    }
+
     supabase
       .from('organisations')
       .select('name')
@@ -30,7 +45,7 @@ export default function OnboardingScreen() {
         }
         setLoading(false)
       })
-  }, [])
+  }, [session])
 
   async function onComplete() {
     setError(null)
