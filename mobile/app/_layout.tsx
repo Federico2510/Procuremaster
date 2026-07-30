@@ -4,7 +4,9 @@ import { Slot, useRouter, useSegments } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import * as SplashScreen from 'expo-splash-screen'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider, useAuth } from '../src/lib/auth/auth-provider'
+import { queryClient } from '../src/lib/query-client'
 import { resolveInitialRoute } from '../src/lib/auth/resolve-initial-route'
 import { resolveRedirect } from '../src/lib/auth/resolve-redirect'
 
@@ -49,9 +51,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="auto" />
-      <AuthProvider>
-        <RootNavigation />
-      </AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <RootNavigation />
+        </AuthProvider>
+      </QueryClientProvider>
     </SafeAreaProvider>
   )
 }
