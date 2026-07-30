@@ -37,17 +37,28 @@ export default function SignupScreen() {
         return
       }
 
+      // Navigate before establishing the session. signInWithPassword() triggers
+      // AuthProvider's onAuthStateChange, which re-runs the root routing guard —
+      // and that guard update racing against this navigation is a genuine,
+      // observed-on-device bug: if the guard sees the session become truthy while
+      // segments still read ['(auth)','signup'] (which IS in the guard's
+      // evict-when-authenticated allowlist), it evicts straight to '/', skipping
+      // onboarding entirely. Moving here first eliminates the race: by the time
+      // the session becomes truthy, segments are already ['(auth)','onboarding'],
+      // which the guard never evicts from regardless of timing.
+      router.replace('/onboarding')
+
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: values.email,
         password: values.password,
       })
 
       if (signInError) {
-        setServerError('Account created, but sign-in failed. Please try logging in.')
+        // Already navigated to /onboarding. That screen's own org-name fetch will
+        // fail without a session and surface "Could not load organisation" —
+        // this screen is no longer visible, so there's nothing further to show here.
         return
       }
-
-      router.replace('/onboarding')
     } catch {
       setServerError('Network error. Please try again.')
     }
