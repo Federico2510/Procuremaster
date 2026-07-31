@@ -39,6 +39,7 @@ export default function AppLayout() {
           tabBarIcon: ({ color, size }) => <MoreHorizontal color={color} size={size} />,
         }}
       />
+      <Tabs.Screen name="search" options={{ href: null }} />
     </Tabs>
   )
 }
