@@ -3,6 +3,7 @@ import { FileText, Users, CheckSquare, FileClock } from 'lucide-react-native'
 import { StatCard } from './stat-card'
 import { PipelineSnapshotList } from './pipeline-snapshot-list'
 import { SectionCard } from '../ui/section-card'
+import { NotificationBell } from '../layout/notification-bell'
 import { useDashboardStats, type PmDashboardStats } from '../../lib/queries/dashboard'
 import { useExpiringContracts } from '../../lib/queries/contracts'
 import { useRecentActivity } from '../../lib/queries/activity'
@@ -19,7 +20,10 @@ export function PmDashboard() {
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
-      <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+      <View className="flex-row items-center justify-between">
+        <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+        <NotificationBell />
+      </View>
       <Text className="-mt-3 text-sm text-muted-foreground">
         Your command centre for the full vendor procurement pipeline.
       </Text>

@@ -2,6 +2,7 @@ import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
 import { Clock, CheckCircle2, XCircle, Timer } from 'lucide-react-native'
 import { StatCard } from './stat-card'
 import { SectionCard } from '../ui/section-card'
+import { NotificationBell } from '../layout/notification-bell'
 import { useDashboardStats, type FaDashboardStats } from '../../lib/queries/dashboard'
 import { usePendingApprovals } from '../../lib/queries/approvals'
 import { slaColor, SLA_TEXT_CLASSES } from '../../lib/sla'
@@ -19,7 +20,10 @@ export function FaDashboard() {
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
-      <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+      <View className="flex-row items-center justify-between">
+        <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+        <NotificationBell />
+      </View>
       <Text className="-mt-3 text-sm text-muted-foreground">Review vendor selections awaiting your approval.</Text>
 
       <View className="flex-row flex-wrap justify-between gap-y-3">

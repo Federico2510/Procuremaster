@@ -3,6 +3,7 @@ import { ClipboardList, Eye, CheckCircle2 } from 'lucide-react-native'
 import { StatCard } from './stat-card'
 import { SectionCard } from '../ui/section-card'
 import { Badge } from '../ui/badge'
+import { NotificationBell } from '../layout/notification-bell'
 import { useDashboardStats, type DhDashboardStats } from '../../lib/queries/dashboard'
 import { useMyRequirements } from '../../lib/queries/requirements'
 
@@ -29,7 +30,10 @@ export function DhDashboard() {
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
-      <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+      <View className="flex-row items-center justify-between">
+        <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
+        <NotificationBell />
+      </View>
       <Text className="-mt-3 text-sm text-muted-foreground">
         Track the requirements you&apos;ve raised and review vendor evaluations.
       </Text>
