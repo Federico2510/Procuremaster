@@ -58,10 +58,10 @@ export default function MoreScreen() {
               className="flex-row items-center justify-between border-b border-border py-4"
             >
               <View className="flex-row items-center gap-3">
-                <Icon size={20} className="text-muted-foreground" />
+                <Icon size={20} color="#64748b" />
                 <Text className="text-base text-foreground">{row.label}</Text>
               </View>
-              <ChevronRight size={18} className="text-muted-foreground" />
+              <ChevronRight size={18} color="#64748b" />
             </Pressable>
           )
         })}
