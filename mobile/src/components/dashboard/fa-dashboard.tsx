@@ -1,5 +1,6 @@
-import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
-import { Clock, CheckCircle2, XCircle, Timer } from 'lucide-react-native'
+import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native'
+import { Clock, CheckCircle2, XCircle, Timer, Search } from 'lucide-react-native'
+import { useRouter } from 'expo-router'
 import { StatCard } from './stat-card'
 import { SectionCard } from '../ui/section-card'
 import { NotificationBell } from '../layout/notification-bell'
@@ -14,6 +15,7 @@ function formatHours(hours: number | null) {
 }
 
 export function FaDashboard() {
+  const router = useRouter()
   const { data: statsData, isLoading: statsLoading } = useDashboardStats()
   const stats = statsData as FaDashboardStats | undefined
   const { data: pending, isLoading, isError } = usePendingApprovals(8)
@@ -22,7 +24,12 @@ export function FaDashboard() {
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
       <View className="flex-row items-center justify-between">
         <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
-        <NotificationBell />
+        <View className="flex-row items-center gap-1">
+          <Pressable onPress={() => router.push('/search')} className="p-2">
+            <Search size={22} color="#0f172a" />
+          </Pressable>
+          <NotificationBell />
+        </View>
       </View>
       <Text className="-mt-3 text-sm text-muted-foreground">Review vendor selections awaiting your approval.</Text>
 

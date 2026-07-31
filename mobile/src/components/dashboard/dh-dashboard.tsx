@@ -1,5 +1,6 @@
-import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
-import { ClipboardList, Eye, CheckCircle2 } from 'lucide-react-native'
+import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native'
+import { ClipboardList, Eye, CheckCircle2, Search } from 'lucide-react-native'
+import { useRouter } from 'expo-router'
 import { StatCard } from './stat-card'
 import { SectionCard } from '../ui/section-card'
 import { Badge } from '../ui/badge'
@@ -24,6 +25,7 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 export function DhDashboard() {
+  const router = useRouter()
   const { data: statsData, isLoading: statsLoading } = useDashboardStats()
   const stats = statsData as DhDashboardStats | undefined
   const { data: requirements, isLoading, isError } = useMyRequirements(5)
@@ -32,7 +34,12 @@ export function DhDashboard() {
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
       <View className="flex-row items-center justify-between">
         <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
-        <NotificationBell />
+        <View className="flex-row items-center gap-1">
+          <Pressable onPress={() => router.push('/search')} className="p-2">
+            <Search size={22} color="#0f172a" />
+          </Pressable>
+          <NotificationBell />
+        </View>
       </View>
       <Text className="-mt-3 text-sm text-muted-foreground">
         Track the requirements you&apos;ve raised and review vendor evaluations.

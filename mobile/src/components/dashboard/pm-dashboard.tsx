@@ -1,5 +1,6 @@
-import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
-import { FileText, Users, CheckSquare, FileClock } from 'lucide-react-native'
+import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native'
+import { FileText, Users, CheckSquare, FileClock, Search } from 'lucide-react-native'
+import { useRouter } from 'expo-router'
 import { StatCard } from './stat-card'
 import { PipelineSnapshotList } from './pipeline-snapshot-list'
 import { SectionCard } from '../ui/section-card'
@@ -13,6 +14,7 @@ function daysRemaining(endDate: string) {
 }
 
 export function PmDashboard() {
+  const router = useRouter()
   const { data: statsData, isLoading: statsLoading } = useDashboardStats()
   const stats = statsData as PmDashboardStats | undefined
   const { data: expiringContracts, isLoading: contractsLoading, isError: contractsError } = useExpiringContracts()
@@ -22,7 +24,12 @@ export function PmDashboard() {
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 16 }}>
       <View className="flex-row items-center justify-between">
         <Text className="text-2xl font-bold text-foreground">Dashboard</Text>
-        <NotificationBell />
+        <View className="flex-row items-center gap-1">
+          <Pressable onPress={() => router.push('/search')} className="p-2">
+            <Search size={22} color="#0f172a" />
+          </Pressable>
+          <NotificationBell />
+        </View>
       </View>
       <Text className="-mt-3 text-sm text-muted-foreground">
         Your command centre for the full vendor procurement pipeline.
